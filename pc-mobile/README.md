@@ -22,13 +22,13 @@ Needs Node 20 or newer.
 ```bash
 cd pc-mobile
 npm install
-npm run dev      # then open the address it prints
+npm run start    # then open the address it prints
 ```
 
 Other commands:
 
 ```bash
-npm test         # checks of the game rules
+npm test         # checks of the game rules and of where the field is drawn
 npm run build    # type-check, then build the game into dist/
 npm run preview  # serve the built game
 ```
