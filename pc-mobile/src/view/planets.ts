@@ -119,7 +119,8 @@ type Body = {
 /** Draws each planet of the field: a textured globe with air around it and its ring of dashes. */
 export class Planets {
   private scene: Scene
-  private bodies = new Map<number, Body>()
+  /** Keyed by the rules' own planet objects: a new run reuses the ids for planets in other places. */
+  private bodies = new Map<Planet, Body>()
   private surfaces = new Map<PlanetSkin, MeshStandardMaterial>()
   private rims = new Map<PlanetSkin, ShaderMaterial>()
   private halos = new Map<PlanetSkin, ShaderMaterial>()
@@ -195,21 +196,20 @@ export class Planets {
       pulse: 0,
       skin
     }
-    this.bodies.set(planet.id, body)
+    this.bodies.set(planet, body)
     return body
   }
 
   /** Marks a catch so the planet's ring flashes. */
-  pulse(id: number): void {
-    const body = this.bodies.get(id)
+  pulse(planet: Planet): void {
+    const body = this.bodies.get(planet)
     if (body) body.pulse = 1
   }
 
   update(planets: Planet[], held: number, dt: number): void {
-    const alive = new Set<number>()
+    const alive = new Set(planets)
     for (const planet of planets) {
-      alive.add(planet.id)
-      const body = this.bodies.get(planet.id) ?? this.add(planet)
+      const body = this.bodies.get(planet) ?? this.add(planet)
       body.globe.rotateY(body.spin * dt)
       body.held += ((planet.id === held ? 1 : 0) - body.held) * Math.min(1, dt * 8)
       body.pulse = Math.max(0, body.pulse - dt * 2.2)
@@ -220,11 +220,11 @@ export class Planets {
       color.setRGB(1, 1, 1).lerp(body.skin.atmosphere, 0.25 + body.held * 0.35)
       body.ring.scale.setScalar(planet.orbit * RING_PAD * (1 + body.pulse * 0.06))
     }
-    for (const [id, body] of this.bodies) {
-      if (alive.has(id)) continue
+    for (const [planet, body] of this.bodies) {
+      if (alive.has(planet)) continue
       this.scene.remove(body.group)
       body.ringMaterial.dispose()
-      this.bodies.delete(id)
+      this.bodies.delete(planet)
     }
   }
 }

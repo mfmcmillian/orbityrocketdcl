@@ -59,7 +59,8 @@ export class Rocks {
   private scene: Scene
   private shapes: BufferGeometry[]
   private material: MeshStandardMaterial
-  private boulders = new Map<number, Boulder>()
+  /** Keyed by the rules' own rock objects: a new run reuses the ids for rocks of other sizes. */
+  private boulders = new Map<Rock, Boulder>()
   private turn = new Quaternion()
   private roll = new Quaternion()
 
@@ -77,15 +78,14 @@ export class Rocks {
   }
 
   update(rocks: Rock[], dt: number): void {
-    const alive = new Set<number>()
+    const alive = new Set(rocks)
     for (const rock of rocks) {
-      alive.add(rock.id)
-      let boulder = this.boulders.get(rock.id)
+      let boulder = this.boulders.get(rock)
       if (!boulder) {
         const mesh = new Mesh(this.shapes[rock.id % SHAPES], this.material)
         mesh.scale.setScalar(rock.r)
         boulder = { mesh, tumble: rock.id * 1.7, rate: 0.25 + (rock.id % 5) * 0.08 }
-        this.boulders.set(rock.id, boulder)
+        this.boulders.set(rock, boulder)
         this.scene.add(mesh)
       }
       boulder.tumble += boulder.rate * dt
@@ -94,10 +94,10 @@ export class Rocks {
       this.roll.setFromAxisAngle(X, boulder.tumble)
       boulder.mesh.quaternion.copy(this.turn).multiply(this.roll)
     }
-    for (const [id, boulder] of this.boulders) {
-      if (alive.has(id)) continue
+    for (const [rock, boulder] of this.boulders) {
+      if (alive.has(rock)) continue
       this.scene.remove(boulder.mesh)
-      this.boulders.delete(id)
+      this.boulders.delete(rock)
     }
   }
 }

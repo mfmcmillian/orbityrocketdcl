@@ -206,7 +206,7 @@ export class View {
       } else if (event.type === 'capture') {
         const { planet } = event
         const color = this.planets.skinOf(planet).atmosphere
-        this.planets.pulse(planet.id)
+        this.planets.pulse(planet)
         this.waves.spawn(planet.x, -planet.y, planet.orbit, planet.orbit + 46 + event.gained * 4, color, 0.55, 1.7)
         this.sparks.burst(planet.x, -planet.y, 22 + Math.min(30, event.gained * 5), 150, color, 6, 0.8, planet.orbit)
         this.sparks.burst(x, y, 10, 120, WHITE, 5, 0.4)
