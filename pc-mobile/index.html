@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05060d" />
+    <meta
+      name="description"
+      content="Orbity Rocket: sling a rocket from planet to planet and climb as high as you can."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="icons/icon-48.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Orbity Rocket</title>
+  </head>
+  <body>
+    <div id="app" data-screen="loading">
+      <canvas id="stage" aria-label="Orbity Rocket playfield"></canvas>
+
+      <header class="bar">
+        <div class="best">
+          <span class="label">Best</span>
+          <span id="best">0</span>
+        </div>
+        <div class="score" id="score" aria-live="off">0</div>
+        <div class="buttons">
+          <button id="sound" type="button" aria-label="Mute sound" aria-pressed="false">
+            <svg class="on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z" />
+              <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" />
+            </svg>
+            <svg class="off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z" />
+              <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" />
+            </svg>
+          </button>
+          <button id="pause" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner" aria-live="polite"></div>
+      <div id="hint" class="hint">
+        <span class="touch">Tap to leave orbit</span>
+        <span class="keys">Click or press Space to leave orbit</span>
+      </div>
+      <div id="popups" aria-hidden="true"></div>
+
+      <section class="screen" id="loading">
+        <h1 class="logo"><span>Orbity</span><span>Rocket</span></h1>
+        <div class="progress" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100">
+          <div id="progress"></div>
+        </div>
+        <p class="note">Fuelling up</p>
+      </section>
+
+      <section class="screen" id="title">
+        <h1 class="logo"><span>Orbity</span><span>Rocket</span></h1>
+        <p class="tagline">Sling from planet to planet. Climb as high as you can.</p>
+        <p class="call">
+          <span class="touch">Tap to launch</span>
+          <span class="keys">Click or press Space to launch</span>
+        </p>
+        <ul class="tips">
+          <li><b>1</b>Tap to leave orbit in a straight line</li>
+          <li><b>2</b>Fly into the next ring to be caught</li>
+          <li><b>3</b>Skip planets to climb faster</li>
+        </ul>
+      </section>
+
+      <section class="screen" id="over">
+        <p class="kicker" id="reason">Lost in space</p>
+        <h2>Rocket lost</h2>
+        <div class="result">
+          <div><span class="label">Score</span><span id="final">0</span></div>
+          <div><span class="label">Best</span><span id="final-best">0</span></div>
+        </div>
+        <p class="badge" id="record">New best</p>
+        <button id="retry" type="button" class="primary">Fly again</button>
+        <p class="note"><span class="touch">or tap anywhere</span><span class="keys">or press Space</span></p>
+      </section>
+
+      <section class="screen" id="paused">
+        <h2>Paused</h2>
+        <button id="resume" type="button" class="primary">Resume</button>
+        <button id="restart" type="button" class="secondary">Restart run</button>
+        <p class="note keys">P pauses, M mutes</p>
+      </section>
+
+      <section class="screen" id="failed">
+        <h2>Can't start the engines</h2>
+        <p class="tagline" id="failure">This browser could not start 3D graphics.</p>
+        <button id="reload" type="button" class="primary">Try again</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

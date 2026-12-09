@@ -1,5 +1,12 @@
 # Orbity Rocket
 
+Two versions of the same game live here:
+
+- **Smart wearable** (`scene/`): the Decentraland version, played inside a draggable desktop-style window. The rest of this file is about it.
+- **PC and mobile** (`pc-mobile/`): a 3D version that runs in a browser on a computer or a phone. See `pc-mobile/README.md`.
+
+## Smart wearable
+
 Portrait arcade prototype for Decentraland, played inside a draggable desktop-style window.
 
 Tap to begin: the rocket flies up into the first planet's dashed ring and starts circling it. Click/touch the playfield or press E to launch in a straight line where the nose points. Fly into another ring to be caught by that planet; the score is the height climbed, so skipping planets with a long shot pays more. Hitting an asteroid or leaving the screen ends the run; tap to retry. F pauses. Best score lasts for this scene session.
