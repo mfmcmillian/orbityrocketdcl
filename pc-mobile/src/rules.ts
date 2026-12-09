@@ -96,7 +96,8 @@ export class Game {
   /** What happened since the view last looked. The view empties it. */
   events: GameEvent[] = []
   private baseY = 0
-  private grazed = new Set<number>()
+  /** Rocks the rocket has come close to this run: false while it is still beside one, true once reported. */
+  private grazed = new Map<number, boolean>()
 
   constructor() {
     this.reset()
@@ -198,8 +199,11 @@ export class Game {
       this.pos = { x: this.pos.x + (this.velocity.x * dt) / steps, y: this.pos.y + (this.velocity.y * dt) / steps }
       for (const rock of this.rocks) {
         if (touchesRock(this.pos, rock)) return this.die('Asteroid impact', rock)
-        if (!this.grazed.has(rock.id) && touchesRock(this.pos, rock, TUNING.graze)) {
-          this.grazed.add(rock.id)
+        // A close call is only announced once the rocket is safely past the rock.
+        const near = touchesRock(this.pos, rock, TUNING.graze)
+        if (near && !this.grazed.has(rock.id)) this.grazed.set(rock.id, false)
+        else if (!near && this.grazed.get(rock.id) === false) {
+          this.grazed.set(rock.id, true)
           this.events.push({ type: 'graze', rock })
         }
       }

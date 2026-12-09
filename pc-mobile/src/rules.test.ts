@@ -118,7 +118,7 @@ describe('a run', () => {
     expect(crash.events.at(-1)).toMatchObject({ type: 'death', rock: { id: 9 } })
   })
 
-  test('skimming past a rock is reported once as a close call', () => {
+  test('skimming past a rock is reported once, after passing it, as a close call', () => {
     const game = begin()
     game.events = []
     game.phase = 'flight'
@@ -129,6 +129,18 @@ describe('a run', () => {
     run(game, 0.3)
     expect(game.phase).toBe('flight')
     expect(types(game.events)).toEqual(['graze'])
+  })
+
+  test('a close call that ends in a crash is not announced', () => {
+    const game = begin()
+    game.events = []
+    game.phase = 'flight'
+    game.planets = [planetAt(5, -900)]
+    game.pos = { x: 240, y: 400 }
+    game.velocity = { x: 0, y: -TUNING.flightSpeed }
+    game.rocks = [{ id: 9, x: 240, y: 250, r: 30, half: 30, tilt: 0, spin: 0 }]
+    run(game, 0.3)
+    expect(types(game.events)).toEqual(['death'])
   })
 
   test('missing everything loses the rocket; best survives the retry and the score starts over', () => {
