@@ -1,0 +1,11 @@
+{
+  "name": "orbity-rocket-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node ../tools/arcade.cjs start",
+    "build": "node ../tools/arcade.cjs build",
+    "ship": "node ../tools/arcade.cjs ship",
+    "test": "node tests.cjs"
+  }
+}
