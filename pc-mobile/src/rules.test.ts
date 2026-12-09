@@ -210,5 +210,6 @@ describe('generated fields', () => {
         run(game, 0.4)
       }
     }
-  })
+    // Simulates thousands of trial shots: seconds of work on a slow machine.
+  }, 60_000)
 })
